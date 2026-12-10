@@ -1,13 +1,13 @@
 {
   "name": "الخزنة الذكية | Smart Vault",
   "short_name": "الخزنة الذكية",
-  "description": "آلة حاسبة تخفي ملفاتك السرية",
-  "start_url": "/apps/calculator-app/",
+  "description": "آلة حاسبة كاملة مع خزنة ملاحظات مشفّرة على جهازك",
+  "start_url": "./",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#10b981",
+  "background_color": "#0a0a1a",
+  "theme_color": "#0a0a1a",
   "orientation": "portrait-primary",
-  "scope": "/apps/calculator-app/",
+  "scope": "./",
   "lang": "ar",
   "dir": "rtl",
   "icons": [
