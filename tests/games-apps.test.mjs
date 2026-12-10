@@ -58,9 +58,31 @@ test('Android packaging rewrites shared scripts, also in sub-folders, and never 
   for (const f of files) assert.ok(fs.existsSync(new URL(`../js/${f}`, import.meta.url)), `js/${f} exists`);
 });
 
-test('the calculator vault keeps its code hashed, and does not claim to store files it does not', () => {
+test('the calculator vault encrypts notes and keeps the vault invisible while locked', () => {
   const app = read('apps/calculator-app/js/app.js');
-  assert.ok(!/localStorage\.setItem\(\s*['"]vaultPassword['"]\s*,\s*input/.test(app), 'code stored as plain text');
-  assert.match(app, /crypto\.subtle\.digest\('SHA-256'/);
+  const html = read('apps/calculator-app/index.html');
+  const css = read('apps/calculator-app/css/style.css');
+
+  assert.match(app, /PBKDF2-SHA-256/, 'the key comes from PBKDF2');
+  assert.match(app, /AES-GCM/, 'the note is encrypted with AES-GCM');
+  assert.match(app, /210000/, 'the KDF cost is pinned');
+  assert.ok(!/setItem\(\s*['"]vaultPassword['"]/.test(app), 'no plain-text code is written');
+  assert.ok(!/setItem\(\s*['"]vaultSecretNote['"]/.test(app), 'no plain-text note is written');
+  assert.ok(!/setItem\(\s*['"]vaultCodeHash['"]/.test(app), 'no legacy hash is written');
   assert.ok(!/تمت إضافة/.test(app), 'no "files added" message for files that are not stored');
+
+  assert.ok(!/AppControls/.test(html), 'the shared app header must not leak over the calculator');
+  assert.ok(!/addNewFile|add-btn|class="fab"/.test(html), 'no fake add-file controls');
+  assert.ok(html.includes('src="../../js/update-checker.js"'), 'the Android build uses the packaged update checker');
+  assert.ok(!html.includes('https://rashid-wep.vercel.app/js/update-checker.js'),
+    'the update checker is not blocked by the site CORP header');
+
+  assert.match(css, /body\.vault-open \.mobile-nav/, 'the vault nav is hidden while the calculator is locked');
+
+  const catalogue = JSON.parse(read('_data/studioCatalog.json'));
+  const record = catalogue.projects.find((project) => project.id === 'calculator-vault');
+  assert.ok(record, 'the calculator vault is in the catalogue');
+  assert.ok(!/hide files|verstecke dateien|أخفِ ملفاتك/i.test(JSON.stringify(record)),
+    'the public catalogue does not claim file hiding');
+  assert.match(record.description, /encrypted|verschlüsselt|مشفّرة/i, 'the catalogue says the notes are encrypted');
 });

@@ -118,7 +118,7 @@
       "id": "calculator-vault",
       "section": "apps",
       "title": "Calculator Vault",
-      "description": "Privacy-focused calculator with a secret vault. Hide files behind a calculator interface.",
+      "description": "A working calculator with a code-protected notes vault. Notes are encrypted on your device with a key derived from your code.",
       "type": "App",
       "category": "Privacy & utilities",
       "platforms": [
@@ -137,24 +137,24 @@
       ],
       "features": [
         "Works as a normal calculator",
-        "Hidden vault for private files"
+        "Notes encrypted on your device (AES-GCM 256)"
       ],
       "i18n": {
         "de": {
-          "description": "Datenschutzfreundlicher Taschenrechner mit geheimem Tresor. Verstecke Dateien hinter einer Taschenrechner-Oberfläche.",
+          "description": "Ein voll funktionsfähiger Taschenrechner mit einem durch Code geschützten Notiztresor. Notizen werden auf deinem Gerät verschlüsselt.",
           "category": "Datenschutz & Werkzeuge",
           "features": [
             "Funktioniert wie ein normaler Taschenrechner",
-            "Versteckter Tresor für private Dateien"
+            "Notizen verschlüsselt auf deinem Gerät (AES-GCM 256)"
           ],
           "imageAlt": "App-Icon von Calculator Vault"
         },
         "ar": {
-          "description": "آلة حاسبة تحمي خصوصيتك وفيها خزنة سرية. أخفِ ملفاتك خلف واجهة آلة حاسبة.",
+          "description": "آلة حاسبة كاملة مع خزنة ملاحظات محمية برمز سري. تُشفَّر الملاحظات على جهازك بمفتاح مشتق من رمزك.",
           "category": "الخصوصية والأدوات",
           "features": [
             "تعمل كآلة حاسبة عادية",
-            "خزنة مخفية للملفات الخاصة"
+            "ملاحظات مشفّرة على جهازك (AES-GCM 256)"
           ],
           "imageAlt": "أيقونة تطبيق Calculator Vault"
         }
